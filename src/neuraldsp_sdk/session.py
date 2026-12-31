@@ -13,10 +13,11 @@ class Session:
         self.osc_consumer = OSCConsumer(t0=self.t0, ip=osc_ip, port=osc_port)
 
     def start_osc_ingest(self):
+        print(f"Starting OSC Consumer; listening on ip: {self.osc_consumer.ip} on port: {self.osc_consumer.port}")
         self.osc_consumer.start_session()
-        print(f"OSC Consumer listening on ip: {self.osc_consumer.ip} on port: {self.osc_consumer.port}")
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.DEBUG, format="%(levelname)s: %(message)s")
     session = Session()
 
     session.start_osc_ingest()
